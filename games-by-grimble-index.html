@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games by Grimble</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fbf6ea;--ink:#3b2a22;--muted:#7a6558;--accent:#a8472f;--accent-d:#8a3622;--gold:#c8962e;--line:#e3d6ba;--serif:'Playfair Display',Georgia,serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans)}
+body{background:radial-gradient(1100px 600px at 8% -10%,rgba(232,196,110,.35),transparent 60%),radial-gradient(900px 500px at 100% 100%,rgba(196,120,90,.18),transparent 60%),repeating-linear-gradient(0deg,rgba(120,90,50,.035) 0 1px,transparent 1px 38px),repeating-linear-gradient(90deg,rgba(120,90,50,.035) 0 1px,transparent 1px 38px),var(--ivory);background-attachment:fixed}
+.wrap{max-width:1000px;margin:0 auto;padding:34px 16px 60px}
+.pill{display:inline-block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--accent-d);font-weight:600}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.04;margin:14px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:1.08rem;line-height:1.55;max-width:38em;margin:0 0 8px}
+h2{font-family:var(--serif);font-size:1.5rem;margin:38px 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.list{display:flex;flex-direction:column;gap:14px}
+.game{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 18px 40px rgba(110,75,40,.10)}
+.art{width:150px;height:105px;border-radius:14px;overflow:hidden;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:linear-gradient(135deg,#f3e3b6,#e8c3a0)}
+.art svg{width:100%;height:100%;display:block}
+.game h3{font-family:var(--serif);font-size:1.35rem;margin:0 0 4px}
+.tag{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-d);font-weight:700;margin-bottom:6px}
+.game p{margin:0;line-height:1.5;color:#4b3b32;font-size:.95rem}
+.game p.how{color:var(--muted);font-size:.85rem;margin-top:6px}
+a.play{display:inline-block;text-decoration:none;background:var(--accent);color:#fff;font-weight:700;border-radius:14px;padding:13px 26px;border:1px solid var(--accent-d);white-space:nowrap}
+a.play:hover{background:var(--accent-d)}
+.footer{margin-top:40px;color:var(--muted);font-size:.78rem;line-height:1.5;text-align:center}
+@media(max-width:760px){.game{grid-template-columns:1fr;text-align:left}.art{width:100%;height:120px}a.play{text-align:center}}
+</style></head><body><div class="wrap">
+<span class="pill">Free · plays in your browser</span>
+<h1>Games by Grimble</h1>
+<p class="lead">Pick a game and press Play. No sign-up and nothing to install. Play together with friends on your own devices, or practise on your own.</p>
+<h2>Play together</h2><p class="sub">Online games with room codes. One person creates a room, everyone else joins with the 4-letter code.</p>
+<div class="list" id="together"></div>
+<h2>Play on your own</h2><p class="sub">Practise by yourself, at your own pace.</p>
+<div class="list" id="solo"></div>
+<div class="footer">Animal Farm characters and story by George Orwell, used for classroom games. Secret Napoleon adapts the mechanics of Secret Hitler by Goat, Wolf, &amp; Cabbage (Max Temkin, Mike Boxleiter, Tommy Maranges, Mac Schubert), licensed CC BY-NC-SA 4.0; this adaptation is free, non-commercial and shared under the same licence. Farm Letter uses the mechanics of a well-known deduction card game; all names, rules text and art are our own.</div>
+</div>
+<script>
+
+const GAMES = [
+  { group: 'together', title: 'Farm Letter', tag: 'Online · 2–6 players · about 15 min', url: 'https://jimmygrimble85.github.io/wordquest/farm-letter/farm-letter/', art: 'napoleon',
+    text: 'A fast card game of rank and rumour. Each turn you hold two Animal Farm characters: play one and use its power to accuse, peek, swap or protect. Be the last animal standing, or hold the highest-ranking character when the deck runs out.',
+    how: 'One player creates a room and shares the 4-letter code. Everyone joins on their own device.' },
+  { group: 'together', title: 'Secret Napoleon', tag: 'Online · 5–10 players · 20–30 min', url: 'https://jimmygrimble85.github.io/wordquest/secret-napoleon/', art: 'pig',
+    text: 'A game of secret roles. Most animals are loyal Socialists, but some are Pigs, and one is Napoleon in disguise. Elect leaders, pass decrees, and work out who is telling the truth before the pigs take over the farm.',
+    how: 'Best with a full group. Computer animals can fill empty seats, but it is much more fun with real classmates.' },
+  { group: 'together', title: 'Reo Race Online', tag: 'Online · up to 4 players · 5 min', url: 'https://jimmygrimble85.github.io/wordquest/reo-race-online/', emoji: '🛶',
+    text: 'Race your waka against friends! Answer te reo Māori questions faster than your rivals to paddle ahead. First waka across the line wins.',
+    how: 'Create a room, share the code, and race.' },
+  { group: 'solo', title: 'Reo Race', tag: 'Solo · any time', url: 'https://jimmygrimble85.github.io/wordquest/reo-race/', emoji: '🌊',
+    text: 'Practise your te reo Māori vocabulary in a waka race. Pick Kupu Sprint (multiple choice) or Reo Typer (type the answer, with on-screen macron keys).' },
+  { group: 'solo', title: 'WordQuest: Barrel Blitz', tag: 'Solo · any time', url: 'https://jimmygrimble85.github.io/wordquest/', emoji: '🛢️',
+    text: 'A speedy word challenge. Choose the right answer before the barrels blast through, and turn the speed dial from Novice up to Pro.' },
+  { group: 'solo', title: 'Spelling Slogger', tag: 'Solo · any time', url: 'https://jimmygrimble85.github.io/wordquest/spelling-slogger/', emoji: '🏏',
+    text: 'Cricket meets spelling. Get the word right to score runs, and work your way from the Village green to the County ground and beyond.' }
+];
+
+const ART = {"napoleon": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\" preserveAspectRatio=\"xMidYMid slice\"><rect width=\"200\" height=\"140\" fill=\"#b94a3a\"/><g opacity=\"0.22\"><path d=\"M100,150 L400.0,150.0 L392.5,216.8 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L370.3,280.2 L334.5,337.0 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L287.0,384.5 L230.2,420.3 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L166.8,442.5 L100.0,450.0 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L33.2,442.5 L-30.2,420.3 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L-87.0,384.5 L-134.5,337.0 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L-170.3,280.2 L-192.5,216.8 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L-200.0,150.0 L-192.5,83.2 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L-170.3,19.8 L-134.5,-37.0 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L-87.0,-84.5 L-30.2,-120.3 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L33.2,-142.5 L100.0,-150.0 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L166.8,-142.5 L230.2,-120.3 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L287.0,-84.5 L334.5,-37.0 Z\" fill=\"#ffd9a0\"/><path d=\"M100,150 L370.3,19.8 L392.5,83.2 Z\" fill=\"#ffd9a0\"/></g><rect x=\"0\" y=\"118\" width=\"200\" height=\"22\" fill=\"rgba(43,36,32,0.16)\"/><g transform=\"translate(100,70) scale(1.05)\"><path d=\"M-28,-14 L-40,-42 L-10,-30 Z\" fill=\"#2b2527\" stroke=\"#2b2420\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28,-14 L40,-42 L10,-30 Z\" fill=\"#2b2527\" stroke=\"#2b2420\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"0\" cy=\"0\" rx=\"34\" ry=\"31\" fill=\"#3d3638\" stroke=\"#2b2420\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-6,-30 Q0,-14 -4,2 L4,2 Q0,-14 6,-30 Z\" fill=\"#e9e4da\"/><ellipse cx=\"0\" cy=\"12\" rx=\"17\" ry=\"12\" fill=\"#8c6d6f\" stroke=\"#2b2420\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"-6\" cy=\"12\" rx=\"2.4\" ry=\"3.4\" fill=\"#2b2420\"/><ellipse cx=\"6\" cy=\"12\" rx=\"2.4\" ry=\"3.4\" fill=\"#2b2420\"/><path d=\"M-14,20 Q-20,28 -14,32 Q-12,26 -10,21 Z\" fill=\"#fbf6e6\" stroke=\"#2b2420\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,20 Q20,28 14,32 Q12,26 10,21 Z\" fill=\"#fbf6e6\" stroke=\"#2b2420\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-14\" cy=\"-6\" r=\"3.2\" fill=\"#2b2420\"/><circle cx=\"-12.88\" cy=\"-7.28\" r=\"1.1199999999999999\" fill=\"#fff\"/><circle cx=\"14\" cy=\"-6\" r=\"3.2\" fill=\"#2b2420\"/><circle cx=\"15.12\" cy=\"-7.28\" r=\"1.1199999999999999\" fill=\"#fff\"/><path d=\"M-22,-16 L-8,-11\" stroke=\"#2b2420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M22,-16 L8,-11\" stroke=\"#2b2420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"/><g transform=\"translate(0,40)\"><path d=\"M-7,-14 L0,6 L7,-14 Z\" fill=\"#3f7a4a\" stroke=\"#2b2420\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"8\" r=\"7\" fill=\"#e7b93c\" stroke=\"#2b2420\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M0,3.5 L1.6,7 L5.2,7.3 L2.5,9.6 L3.4,13 L0,11 L-3.4,13 L-2.5,9.6 L-5.2,7.3 L-1.6,7 Z\" fill=\"#fff4c9\"/></g></g></svg>", "pig": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\" preserveAspectRatio=\"xMidYMid slice\"><rect width=\"200\" height=\"140\" fill=\"#e7a9a0\"/><g opacity=\"0.22\"><path d=\"M100,150 L400.0,150.0 L392.5,216.8 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L370.3,280.2 L334.5,337.0 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L287.0,384.5 L230.2,420.3 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L166.8,442.5 L100.0,450.0 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L33.2,442.5 L-30.2,420.3 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L-87.0,384.5 L-134.5,337.0 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L-170.3,280.2 L-192.5,216.8 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L-200.0,150.0 L-192.5,83.2 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L-170.3,19.8 L-134.5,-37.0 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L-87.0,-84.5 L-30.2,-120.3 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L33.2,-142.5 L100.0,-150.0 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L166.8,-142.5 L230.2,-120.3 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L287.0,-84.5 L334.5,-37.0 Z\" fill=\"#ffffff\"/><path d=\"M100,150 L370.3,19.8 L392.5,83.2 Z\" fill=\"#ffffff\"/></g><rect x=\"0\" y=\"118\" width=\"200\" height=\"22\" fill=\"rgba(43,36,32,0.16)\"/><g transform=\"translate(100,70) scale(1.05)\"><path d=\"M-28,-14 L-40,-42 L-10,-30 Z\" fill=\"#e49893\" stroke=\"#2b2420\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28,-14 L40,-42 L10,-30 Z\" fill=\"#e49893\" stroke=\"#2b2420\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"0\" cy=\"0\" rx=\"34\" ry=\"31\" fill=\"#f3b4ae\" stroke=\"#2b2420\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"0\" cy=\"12\" rx=\"17\" ry=\"12\" fill=\"#f8d0ca\" stroke=\"#2b2420\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"-6\" cy=\"12\" rx=\"2.4\" ry=\"3.4\" fill=\"#2b2420\"/><ellipse cx=\"6\" cy=\"12\" rx=\"2.4\" ry=\"3.4\" fill=\"#2b2420\"/><circle cx=\"-14\" cy=\"-6\" r=\"3.4\" fill=\"#2b2420\"/><circle cx=\"-12.81\" cy=\"-7.36\" r=\"1.19\" fill=\"#fff\"/><circle cx=\"14\" cy=\"-6\" r=\"3.4\" fill=\"#2b2420\"/><circle cx=\"15.19\" cy=\"-7.36\" r=\"1.19\" fill=\"#fff\"/><path d=\"M-22,-16 L-8,-11\" stroke=\"#2b2420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M22,-16 L8,-11\" stroke=\"#2b2420\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M-10,22 Q0,30 10,22\" stroke=\"#2b2420\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"/></g></svg>"};
+GAMES.forEach(g => {
+  const el = document.createElement('div'); el.className = 'game';
+  const artHTML = g.art ? ART[g.art] : g.emoji;
+  el.innerHTML = '<div class="art">' + artHTML + '</div><div><div class="tag">' + g.tag + '</div><h3>' + g.title + '</h3><p>' + g.text + '</p>' + (g.how ? '<p class="how">' + g.how + '</p>' : '') + '</div><a class="play" href="' + g.url + '">Play</a>';
+  document.getElementById(g.group).appendChild(el);
+});
+</script></body></html>
